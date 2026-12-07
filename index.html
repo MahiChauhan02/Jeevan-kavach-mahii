@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeevan Kavach AI — Smart Medicine Guardian</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1a1f;--bg2:#10262d;--cream:#f1ead8;--or:#ff7a3d;--lime:#7ee0c3;--ok:#7ee0c3;--warn:#ffb347;--bad:#ff6b5a;--serif:'Fraunces',Georgia,serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:'Inter',sans-serif;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 4%;background:rgba(11,26,31,.85);backdrop-filter:blur(8px)}
+nav .lg{font:600 22px var(--serif);color:var(--cream);text-decoration:none}
+nav div a{color:var(--cream);text-decoration:none;margin-left:26px;font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8}
+nav div a:hover{color:var(--or);opacity:1}
+@media(max-width:700px){nav div a:not(:last-child){display:none}}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:min(60vw,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--or),#a8430f 70%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.08)}}
+.hero h1{position:relative;font:300 clamp(48px,11vw,170px)/.9 var(--serif);letter-spacing:-3px}
+.hero h1 i{font-weight:600;color:var(--lime)}
+.hero p{position:relative;margin-top:26px;max-width:480px;line-height:1.6;opacity:.85}
+.mq{overflow:hidden;white-space:nowrap;padding:22px 0;background:var(--or);color:var(--bg);font:italic 600 clamp(24px,4vw,48px) var(--serif)}
+.mq div{display:inline-block;animation:mq 25s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pad{padding:110px 5%}
+.alt{background:var(--bg2)}
+.lbl{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.big{font:300 clamp(36px,6vw,84px)/.95 var(--serif);margin-bottom:40px}
+.big i{color:var(--lime);font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:30px;border-top:1px solid rgba(241,234,216,.25)}
+.nums div{padding:18px 0}
+.nums b{display:block;font:300 clamp(36px,5vw,64px)/1 var(--serif)}
+.nums small{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.6}
+.it{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 8px;border-bottom:1px solid rgba(241,234,216,.18);transition:.3s}
+.it:hover{background:rgba(255,122,61,.08)}
+.it h4{font:600 22px var(--serif)}
+.it small{opacity:.65;font-size:12px}
+.acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:30px;border:1px solid}
+.safe .tag,.none .tag{color:var(--ok)}.soon .tag{color:var(--warn)}.exp .tag{color:var(--bad)}
+.b{font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:8px 14px;border-radius:30px;border:1px solid var(--cream);background:none;color:var(--cream);cursor:pointer;transition:.3s}
+.b:hover{background:var(--cream);color:var(--bg)}
+.b.t{border-color:var(--ok);color:var(--ok)}.b.t:hover{background:var(--ok);color:var(--bg)}
+.b.m{border-color:var(--bad);color:var(--bad)}.b.m:hover{background:var(--bad);color:var(--bg)}
+.st{font-size:11px;opacity:.7;min-width:60px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .f{grid-column:1/3}
+input,select,textarea{background:none;border:none;border-bottom:1px solid rgba(241,234,216,.4);padding:12px 0;color:var(--cream);font:300 20px var(--serif);outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--or)}
+input::placeholder,textarea::placeholder{color:rgba(241,234,216,.4)}
+input[type=date],input[type=time]{color-scheme:dark}
+select option{background:var(--bg);color:var(--cream)}
+.btn{padding:16px 38px;border-radius:60px;border:1px solid var(--or);background:var(--or);color:var(--bg);font:600 12px 'Inter';letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.3s}
+.btn:hover{background:transparent;color:var(--or)}
+.btn.o{background:none;color:var(--or)}.btn.o:hover{background:var(--or);color:var(--bg)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.card{border:1px solid rgba(241,234,216,.2);border-radius:24px;padding:28px;background:rgba(255,255,255,.02)}
+.card h3{font:600 28px var(--serif);margin-bottom:4px}
+.card .md{font-size:12px;letter-spacing:1px;color:var(--lime);margin-bottom:16px}
+.card canvas{max-height:230px;margin:14px 0}
+.msg{opacity:.7;font-size:14px;line-height:1.6}
+.rk{margin:10px 0}.rk div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.rk i{display:block;height:6px;border-radius:6px;background:var(--ok)}
+.rk.Medium i{background:var(--warn)}.rk.High i{background:var(--bad)}
+.rk .tr{height:6px;background:rgba(241,234,216,.12);border-radius:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 6px;border-bottom:1px solid rgba(241,234,216,.15);text-align:left}
+th{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.6;font-weight:400}
+.cl-Reliable{color:var(--ok)}.cl-Moderate{color:var(--warn)}.cl-Needs{color:var(--bad)}
+.al{padding:12px 16px;margin-bottom:8px;border-left:4px solid var(--warn);background:rgba(255,179,71,.08);display:flex;justify-content:space-between;gap:10px;font-size:14px}
+footer{padding:80px 5% 36px;background:var(--or);color:var(--bg)}
+footer h2{font:600 clamp(44px,11vw,160px)/.9 var(--serif);letter-spacing:-3px}
+footer h2 i{font-weight:300}
+footer p{margin-top:30px;font-size:12px;letter-spacing:1px}
+#toasts{position:fixed;right:20px;bottom:20px;z-index:150;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--cream);color:var(--bg);padding:16px 22px;border-radius:14px;font-size:14px;max-width:310px;border-left:6px solid var(--or);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.toast.bad{border-color:var(--bad)}
+</style>
+</head>
+<body>
+<nav><a class="lg" href="#top">Jeevan Kavach</a><div><a href="#cabinet">Dashboard</a><a href="#add">Add</a><a href="#ml">ML Lab</a><a href="#history">History</a></div></nav>
+
+<section class="hero" id="top">
+  <h1>Never miss<br>a <i>dose.</i></h1>
+  <p>Medicine tracking with Machine Learning: classification predicts missed doses, regression forecasts adherence and stock, clustering groups your medicines.</p>
+</section>
+<div class="mq"><div>Classify ✺ Predict ✺ Cluster ✺ Protect ✺ Classify ✺ Predict ✺ Cluster ✺ Protect ✺ Classify ✺ Predict ✺ Cluster ✺ Protect ✺ Classify ✺ Predict ✺ Cluster ✺ Protect ✺&nbsp;</div></div>
+
+<section class="pad" id="cabinet">
+  <div class="lbl">Dashboard</div>
+  <h2 class="big">Your <i>cabinet,</i> alive.</h2>
+  <div class="nums">
+    <div><b id="sT">0</b><small>Medicines</small></div>
+    <div><b id="sS" style="color:var(--ok)">0</b><small>Safe</small></div>
+    <div><b id="sW" style="color:var(--warn)">0</b><small>Expiring</small></div>
+    <div><b id="sE" style="color:var(--bad)">0</b><small>Expired</small></div>
+    <div><b id="sL" style="color:var(--warn)">0</b><small>Low stock</small></div>
+    <div><b id="sA">0%</b><small>Adherence</small></div>
+  </div>
+  <div id="alerts"></div>
+  <div id="list"></div>
+</section>
+
+<section class="pad alt" id="add">
+  <div class="lbl">Add medicine</div>
+  <h2 class="big">Add to <i>cabinet.</i></h2>
+  <div class="two">
+    <form id="form">
+      <input class="f" id="name" placeholder="Medicine name" required>
+      <input id="dose" placeholder="Dose (e.g. 500mg)">
+      <input id="schedule" type="time" required>
+      <input id="stock" type="number" min="0" placeholder="Stock (tablets)">
+      <input id="expiry" type="date">
+      <select class="f" id="frequency"><option>Daily</option><option>Twice daily</option><option>Weekly</option><option>As needed</option></select>
+      <textarea class="f" id="notes" rows="2" placeholder="Notes: after food, night only…"></textarea>
+      <div class="f"><button class="btn" type="submit">Add medicine</button></div>
+    </form>
+    <div>
+      <p class="msg" style="margin-bottom:20px">The ML models need dose history to learn from. Load 60 days of <b>synthetic demo data</b> to try the ML Lab immediately (this replaces existing dose logs).</p>
+      <button class="btn o" id="seed">Load demo data</button>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="ml">
+  <div class="lbl">ML Lab</div>
+  <h2 class="big">Three models, <i>one guardian.</i></h2>
+  <div class="row"><button class="btn" id="run">Run all models</button></div>
+  <div class="grid3">
+    <div class="card"><h3>Classification</h3><div class="md" id="clsM">Random Forest · Missed-dose risk</div><div id="clsB" class="msg">Not run yet.</div></div>
+    <div class="card"><h3>Regression</h3><div class="md" id="regM">Linear Regression · Adherence forecast</div><div id="regB" class="msg">Not run yet.</div></div>
+    <div class="card"><h3>Clustering</h3><div class="md" id="cluM">K-Means · Medicine groups</div><div id="cluB" class="msg">Not run yet.</div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="history">
+  <div class="lbl">History</div>
+  <h2 class="big">Dose <i>log.</i></h2>
+  <div class="row">
+    <select id="hf" style="max-width:200px"><option>All</option><option>Taken</option><option>Missed</option></select>
+    <a class="btn o" href="/export.csv" style="text-decoration:none">Export CSV</a>
+  </div>
+  <div style="overflow:auto;max-height:420px"><table><thead><tr><th>Medicine</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody id="hb"></tbody></table></div>
+</section>
+
+<footer><h2>Stay <i>safe.</i></h2><p>JEEVAN KAVACH AI · EDUCATIONAL PROJECT · NOT A MEDICAL DIAGNOSTIC TOOL</p></footer>
+<div id="toasts"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const api=async(u,o)=>{const r=await fetch(u,o);const j=await r.json();if(!r.ok)throw new Error(j.error||'Error');return j};
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+function toast(m,bad){const d=document.createElement('div');d.className='toast'+(bad?' bad':'');d.innerHTML=m;$('toasts').append(d);setTimeout(()=>d.remove(),4000)}
+let charts={};
+function chart(id,cfg){if(charts[id])charts[id].destroy();charts[id]=new Chart($(id),cfg)}
+Chart.defaults.color='#f1ead8';Chart.defaults.borderColor='rgba(241,234,216,.12)';
+
+async function load(){
+  const [s,meds]=await Promise.all([api('/api/summary'),api('/api/medicines')]);
+  $('sT').textContent=s.total;$('sS').textContent=s.safe;$('sW').textContent=s.soon;$('sE').textContent=s.expired;$('sL').textContent=s.low_stock;$('sA').textContent=s.adherence+'%';
+  $('alerts').innerHTML=s.alerts.map(a=>`<div class="al"><span>${esc(a.message)}</span><button class="b" onclick="ack(${a.id})">Dismiss</button></div>`).join('');
+  $('list').innerHTML=meds.length?meds.map(m=>`
+   <div class="it ${m.exp_class}"><div><h4>${esc(m.name)} <small>${esc(m.dose)}</small></h4>
+   <small>${esc(m.schedule)} · ${esc(m.frequency)} · stock ${m.stock}${m.expiry?' · exp '+m.expiry+' ('+(m.exp_days<0?-m.exp_days+' days ago':m.exp_days+' days left')+')':''}${m.notes?' · '+esc(m.notes):''}</small></div>
+   <div class="acts"><span class="tag">${m.exp_label}</span><span class="st">Today: ${m.today}</span>
+   <button class="b t" onclick="dose(${m.id},'Taken')">Taken</button><button class="b m" onclick="dose(${m.id},'Missed')">Missed</button>
+   <button class="b" onclick="del(${m.id})">✕</button></div></div>`).join(''):'<p class="msg">No medicines yet. Add one below or load demo data.</p>';
+}
+async function dose(id,s){try{await post(`/api/dose/${id}/${s}`);toast(`Dose marked as ${s}`,s=='Missed');load();loadHist()}catch(e){toast(e.message,1)}}
+async function del(id){if(!confirm('Delete this medicine?'))return;await api('/api/medicines/'+id,{method:'DELETE'});load()}
+async function ack(id){await post(`/api/alerts/${id}/ack`);load()}
+async function loadHist(){const h=await api('/api/history?status='+$('hf').value);
+  $('hb').innerHTML=h.map(l=>`<tr><td>${esc(l.medicine_name)}</td><td>${l.scheduled_date}</td><td>${l.scheduled_time}</td><td style="color:var(--${l.status=='Taken'?'ok':'bad'})">${l.status}</td></tr>`).join('')||'<tr><td colspan=4 class="msg">No logs yet.</td></tr>'}
+$('hf').onchange=loadHist;
+
+$('form').addEventListener('submit',async e=>{e.preventDefault();
+  try{await post('/api/medicines',{name:$('name').value,dose:$('dose').value,schedule:$('schedule').value,stock:$('stock').value,expiry:$('expiry').value,frequency:$('frequency').value,notes:$('notes').value});
+  e.target.reset();toast('✅ Medicine saved');load()}catch(er){toast(er.message,1)}});
+$('seed').onclick=async()=>{await post('/api/seed');toast('Demo data loaded');await load();loadHist();runML()};
+
+/* ---------- ML ---------- */
+async function runML(){
+  api('/api/ml/classification').then(d=>{
+    if(!d.ready){$('clsB').innerHTML=esc(d.message);return}
+    $('clsM').textContent=`${d.model} · CV accuracy ${d.accuracy}% · ${d.samples} samples`;
+    $('clsB').innerHTML='<p class="msg">Predicted chance that each medicine\'s next dose is missed:</p>'+
+      d.risks.map(r=>`<div class="rk ${r.level}"><div><span>${esc(r.name)} · ${r.time}</span><span>${r.risk}% ${r.level}</span></div><div class="tr"><i style="width:${r.risk}%"></i></div></div>`).join('')+
+      '<canvas id="impC"></canvas>';
+    chart('impC',{type:'bar',data:{labels:d.importance.map(i=>i.feature),datasets:[{label:'Feature importance',data:d.importance.map(i=>i.value),backgroundColor:'#ff7a3d'}]},options:{indexAxis:'y',plugins:{legend:{display:false},title:{display:true,text:'What drives missed doses?'}}}});
+  }).catch(e=>$('clsB').textContent=e.message);
+
+  api('/api/ml/regression').then(d=>{
+    if(!d.ready){$('regB').innerHTML=esc(d.message);return}
+    $('regM').textContent=`${d.model} · R² ${d.r2} · slope ${d.slope}%/day`;
+    const n=d.actual.length;
+    $('regB').innerHTML='<canvas id="regC"></canvas><p class="msg">Days of stock left (stock ÷ daily consumption):</p><table>'+
+      d.stock.map(s=>`<tr><td>${esc(s.name)}</td><td>${s.days_left} d</td><td style="color:var(--${s.days_left<7?'bad':'ok'})">refill by ${s.refill_by}</td></tr>`).join('')+'</table>';
+    chart('regC',{type:'line',data:{labels:d.labels,datasets:[
+      {label:'Actual %',data:d.actual,borderColor:'#7ee0c3',tension:.3,pointRadius:2},
+      {label:'Forecast %',data:[...Array(n-1).fill(null),d.actual[n-1],...d.forecast],borderColor:'#ff7a3d',borderDash:[6,4],pointRadius:2}]},
+      options:{scales:{y:{min:0,max:100},x:{ticks:{maxTicksLimit:6}}}}});
+  }).catch(e=>$('regB').textContent=e.message);
+
+  api('/api/ml/clustering').then(d=>{
+    if(!d.ready){$('cluB').innerHTML=esc(d.message);return}
+    $('cluM').textContent=`${d.model} · silhouette ${d.silhouette}`;
+    const col={Reliable:'#7ee0c3',Moderate:'#ffb347','Needs attention':'#ff6b5a'};
+    $('cluB').innerHTML='<canvas id="cluC"></canvas><table><tr><th>Medicine</th><th>Adh.</th><th>Group</th></tr>'+
+      d.points.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.adherence}%</td><td class="cl-${p.cluster.split(' ')[0]}">${p.cluster}</td></tr>`).join('')+'</table>';
+    const groups=[...new Set(d.points.map(p=>p.cluster))];
+    chart('cluC',{type:'scatter',data:{datasets:groups.map(g=>({label:g,backgroundColor:col[g],pointRadius:7,
+      data:d.points.filter(p=>p.cluster==g).map(p=>({x:p.hour,y:p.adherence,name:p.name}))}))},
+      options:{plugins:{tooltip:{callbacks:{label:c=>`${c.raw.name}: ${c.raw.y}% @ ${c.raw.x.toFixed(1)}h`}}},
+      scales:{x:{title:{display:true,text:'Scheduled hour'}},y:{title:{display:true,text:'Adherence %'},min:0,max:100}}}});
+  }).catch(e=>$('cluB').textContent=e.message);
+}
+$('run').onclick=runML;
+load();loadHist();runML();
+</script>
+</body>
+</html>
